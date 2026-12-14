@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stay Awake</string>
+    <string name="tile_label">Stay awake</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="turn_on">Keep screen on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="add">Add</string>
+
+    <string name="status_on">☕ Screen is staying on</string>
+    <string name="status_off">Normal screen timeout</string>
+    <string name="status_off_sub">Tap below, or use the Quick Settings tile</string>
+
+    <string name="duration_header">HOW LONG</string>
+    <string name="duration_hint">The tile uses this too. ∞ = until you turn it off.</string>
+
+    <string name="setup_header">ONE-TIME SETUP</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_why">Shows the on/off notification with a Turn off button</string>
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_overlay_why">Important for DeX: lets an invisible 1-pixel window hold the screen on</string>
+    <string name="perm_write">Modify system settings</string>
+    <string name="perm_write_why">Backup method: raises the screen timeout while on, then restores yours</string>
+    <string name="use_timeout">Also raise the system screen timeout while on</string>
+    <string name="perm_battery">Ignore battery optimisation</string>
+    <string name="perm_battery_why">Stops Samsung from putting the app to sleep</string>
+    <string name="add_tile">Quick Settings tile</string>
+    <string name="add_tile_why">Add the “Stay awake” button to your swipe-down panel</string>
+
+    <string name="tile_added">Tile added. Swipe down to use it.</string>
+    <string name="tile_already">The tile is already in your Quick Settings panel.</string>
+    <string name="tile_manual">Swipe down twice, tap the pencil (Edit), and drag “Stay awake” into the panel.</string>
+    <string name="toast_overlay_tip">Tip: allow “Display over other apps” below for DeX to respect it.</string>
+
+    <string name="channel_name">Screen kept on</string>
+    <string name="notif_title">Screen is staying on</string>
+    <string name="notif_forever">Until you turn it off</string>
+    <string name="notif_timed">Turns off automatically in</string>
+
+    <string name="footer">Remember to turn it off when you’re done. The screen will stay on and use more battery.</string>
+</resources>

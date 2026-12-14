@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from environment variables (locally or from GitHub
+// Actions secrets). Nothing secret is stored in this repository. Without them,
+// the release build is signed with the standard debug key so it still installs.
+def ksFile = System.getenv('STAYAWAKE_KEYSTORE') ?: 'keystore/stayawake.jks'
+def ksPass = System.getenv('STAYAWAKE_KEYSTORE_PASSWORD')
+def hasReleaseKey = file(ksFile).exists() && ksPass != null
+
+android {
+    namespace 'app.stayawake'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'app.stayawake'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias System.getenv('STAYAWAKE_KEY_ALIAS') ?: 'stayawake'
+                keyPassword System.getenv('STAYAWAKE_KEY_PASSWORD') ?: ksPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// No external libraries: the app uses only the Android framework.
