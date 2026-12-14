@@ -248,7 +248,8 @@ public class AwakeService extends Service {
                 .addAction(new Notification.Action.Builder(null, getString(R.string.turn_off), stop).build());
         if (endAt > 0) {
             b.setWhen(endAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true)
-                    .setContentText(getString(R.string.notif_timed));
+                    .setContentText(getString(R.string.notif_timed,
+                            android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(endAt))));
         } else {
             b.setShowWhen(false).setContentText(getString(R.string.notif_forever));
         }

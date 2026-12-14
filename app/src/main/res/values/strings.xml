@@ -36,7 +36,7 @@
     <string name="channel_name">Screen kept on</string>
     <string name="notif_title">Screen is staying on</string>
     <string name="notif_forever">Until you turn it off</string>
-    <string name="notif_timed">Turns off automatically in</string>
+    <string name="notif_timed">Turns off at %1$s</string>
 
     <string name="footer">Remember to turn it off when you’re done. The screen will stay on and use more battery.</string>
 </resources>

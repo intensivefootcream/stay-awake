@@ -63,7 +63,7 @@ The second method is the important one for DeX. Video players keep the screen on
     <td valign="top">
       <img src="docs/images/preview-tile.png" alt="Stay awake tile in Quick Settings"><br><sub><b>Quick Settings tile:</b> tap to switch on/off, long-press to open the app</sub>
       <br><br>
-      <img src="docs/images/preview-notification.png" alt="Stay Awake notification with countdown and Turn off button"><br><sub><b>Notification:</b> live countdown and a Turn off button</sub>
+      <img src="docs/images/preview-notification.png" alt="Stay Awake notification with countdown and Turn off button"><br><sub><b>Notification:</b> live countdown, the time it turns off, and a Turn off button</sub>
     </td>
   </tr>
 </table>
