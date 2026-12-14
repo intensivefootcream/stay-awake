@@ -5,11 +5,11 @@
 <p align="center">
   <a href="../../releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-C8813A?style=for-the-badge&logo=android&logoColor=white"></a>
   &nbsp;
-  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3B2418?style=for-the-badge">
+  <a href="#compatibility"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3B2418?style=for-the-badge"></a>
   &nbsp;
-  <img alt="Size 42 KB" src="https://img.shields.io/badge/Size-42%20KB-3B2418?style=for-the-badge">
+  <a href="../../releases/latest"><img alt="Size 42 KB" src="https://img.shields.io/badge/Size-42%20KB-3B2418?style=for-the-badge"></a>
   &nbsp;
-  <img alt="No internet permission" src="https://img.shields.io/badge/Internet-none-2E9E5B?style=for-the-badge">
+  <a href="#one-time-setup-what-each-permission-is-for"><img alt="No internet permission" src="https://img.shields.io/badge/Internet-none-2E9E5B?style=for-the-badge"></a>
 </p>
 
 <p align="center"><b>Tap one tile and your screen stays on, on the tablet and in DeX, until you tap it again.</b></p>
