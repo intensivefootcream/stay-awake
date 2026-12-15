@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.png" alt="Stay Awake: keeps your Galaxy tablet's screen on, even in Samsung DeX" width="100%">
+  <img src="docs/images/banner.png" alt="Stay Awake: keep any Android device awake, even a Galaxy tablet in Samsung DeX" width="100%">
 </p>
 
 <p align="center">
@@ -12,24 +12,24 @@
   <a href="#one-time-setup-what-each-permission-is-for"><img alt="No internet permission" src="https://img.shields.io/badge/Internet-none-2E9E5B?style=for-the-badge"></a>
 </p>
 
-<p align="center"><b>Tap one tile and your screen stays on, on the tablet and in DeX, until you tap it again.</b></p>
+<p align="center"><b>Keep your Android device awake, even a Galaxy tablet in Samsung DeX.</b><br>Tap one tile and the screen stays on until you tap it again. Phones and tablets, Android 10 and newer.</p>
 
 ---
 
 ## The problem
 
-You put the tablet into **Samsung DeX** to read, present, follow a recipe or watch a dashboard. Then the screen goes dark in the middle of it.
+You're reading, presenting, following a recipe or watching a dashboard on your phone or tablet. Then the screen goes dark in the middle of it. In **Samsung DeX** it's worse, because many keep-awake apps simply stop working there.
 
 The usual fixes don't help much:
 
-- **"Keep screen on" apps.** Most use a single *wake lock*, which is a polite request to the system. Samsung's power management and the new DeX in One UI 8 can ignore it. The app says it's on, but the screen still turns off.
+- **"Keep screen on" apps.** Most use a single *wake lock*, which is a polite request to the system. Aggressive battery management on many phones, and the new Samsung DeX in One UI 8, can ignore it. The app says it's on, but the screen still turns off.
 - **Developer options → Stay awake.** It only works **while charging**, and it's buried in a hidden menu.
 - **Changing the screen timeout to 10 minutes.** You have to remember to change it back, and it applies everywhere, all the time.
-- **"Keep screen on while viewing".** It depends on the front camera seeing your face. It doesn't help with a tablet on a stand across the desk.
+- **"Keep screen on while viewing".** It depends on the front camera seeing your face. It doesn't help with a device on a stand across the desk, and not every phone has it.
 
 ## The fix
 
-**Stay Awake doesn't rely on one method. It uses three at once**, so if DeX ignores one, the others still hold.
+**Stay Awake doesn't rely on one method. It uses three at once**, so if your device or DeX ignores one, the others still hold.
 
 ```mermaid
 flowchart LR
@@ -40,13 +40,14 @@ flowchart LR
     A & B & C --> R(["Screen stays on"])
 ```
 
-The second method is the important one for DeX. Video players keep the screen on with a real window that asks to stay on, and Android has to respect that. Stay Awake places a **1×1 pixel transparent window** with the same request on **every display**, including an external monitor. It adds it again automatically when you plug a monitor in or out. You can't see or touch it.
+The second method is the most reliable of the three, and the one that matters in DeX. Video players keep the screen on with a real window that asks to stay on, and Android has to respect that. Stay Awake places a **1×1 pixel transparent window** with the same request on **every display**, including an external monitor. It adds it again automatically when you plug a monitor in or out. You can't see or touch it.
 
 ## What makes it different
 
 | | Typical keep-awake app | **Stay Awake** |
 |---|---|---|
 | How it keeps the screen on | Usually a single wake lock | **Wake lock + keep-screen-on window + timeout override** |
+| Works on | Varies | **Any Android 10+ phone or tablet, any brand** |
 | Samsung DeX (One UI 8) | Wake lock may be ignored | **Uses a real window, the same way video players do** |
 | External monitor | Often only the main display | **Every connected display, updated when you plug in or out** |
 | Your screen-timeout setting | Left alone, or changed and not restored after a crash | **Saved first, always restored, even after a reboot** |
@@ -73,14 +74,14 @@ The second method is the important one for DeX. Video players keep the screen on
 ## Install
 
 1. Download **`StayAwake.apk`** from the [latest release](../../releases/latest).
-2. Open it on your tablet. If Android asks, allow your browser or *My Files* to **install unknown apps**.
+2. Open it on your phone or tablet. If Android asks, allow your browser or file manager to **install unknown apps**.
 3. Open **Stay Awake** and go through the **one-time setup** list (about a minute).
 
 ## One-time setup: what each permission is for
 
 | Permission | Why | Needed? |
 |---|---|---|
-| **Display over other apps** | Places the invisible 1-pixel keep-screen-on window. This is the method DeX respects. | **Strongly recommended** |
+| **Display over other apps** | Places the invisible 1-pixel keep-screen-on window: the most reliable method, and the one DeX respects. | **Strongly recommended** |
 | **Modify system settings** | Raises the screen timeout while on, then restores your value. | Recommended (backup method) |
 | **Notifications** | Shows the "Screen is staying on" notification with a Turn off button. | Recommended |
 | **Ignore battery optimisation** | Stops One UI from putting the app to sleep in the background. | Recommended |
@@ -98,9 +99,9 @@ The second method is the important one for DeX. Video players keep the screen on
 ## Troubleshooting
 
 <details>
-<summary><b>The screen still turns off in DeX</b></summary>
+<summary><b>The screen still turns off (on my phone, or in DeX)</b></summary>
 
-Open the app and check that **Display over other apps** shows **✓ Done**. That's the method DeX relies on. Also allow **Ignore battery optimisation**, so One UI doesn't stop the app in the background.
+Open the app and check that **Display over other apps** shows **✓ Done**. That's the most reliable method, and the one DeX relies on. Also allow **Ignore battery optimisation**, so your phone or tablet doesn't stop the app in the background. Some brands have an extra battery setting per app; set Stay Awake to *Unrestricted* there too.
 </details>
 
 <details>
@@ -153,7 +154,11 @@ Every push to `main` is also built by GitHub Actions. The APK appears under **Ac
 
 ## Compatibility
 
-Built for the **Galaxy Tab S11 Ultra** with **One UI 8 (Android 16)**, in both tablet mode and Samsung DeX. It works on any device with **Android 10 or newer**.
+Works on **any Android phone or tablet running Android 10 or newer**, from any brand.
+
+It was designed with the hardest case in mind: a **Galaxy Tab S11 Ultra** on **One UI 8 (Android 16)**, in both tablet mode and **Samsung DeX**, including an external monitor.
+
+If it doesn't hold the screen on for your device, please [open an issue](../../issues) with your phone model and Android version.
 
 ## Licence
 

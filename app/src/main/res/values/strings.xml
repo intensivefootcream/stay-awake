@@ -19,19 +19,19 @@
     <string name="perm_notif">Notifications</string>
     <string name="perm_notif_why">Shows the on/off notification with a Turn off button</string>
     <string name="perm_overlay">Display over other apps</string>
-    <string name="perm_overlay_why">Important for DeX: lets an invisible 1-pixel window hold the screen on</string>
+    <string name="perm_overlay_why">Most reliable method, and needed for DeX: an invisible 1-pixel window holds the screen on</string>
     <string name="perm_write">Modify system settings</string>
     <string name="perm_write_why">Backup method: raises the screen timeout while on, then restores yours</string>
     <string name="use_timeout">Also raise the system screen timeout while on</string>
     <string name="perm_battery">Ignore battery optimisation</string>
-    <string name="perm_battery_why">Stops Samsung from putting the app to sleep</string>
+    <string name="perm_battery_why">Stops your device from putting the app to sleep</string>
     <string name="add_tile">Quick Settings tile</string>
     <string name="add_tile_why">Add the “Stay awake” button to your swipe-down panel</string>
 
     <string name="tile_added">Tile added. Swipe down to use it.</string>
     <string name="tile_already">The tile is already in your Quick Settings panel.</string>
     <string name="tile_manual">Swipe down twice, tap the pencil (Edit), and drag “Stay awake” into the panel.</string>
-    <string name="toast_overlay_tip">Tip: allow “Display over other apps” below for DeX to respect it.</string>
+    <string name="toast_overlay_tip">Tip: allow “Display over other apps” below. It’s the most reliable method, especially in DeX.</string>
 
     <string name="channel_name">Screen kept on</string>
     <string name="notif_title">Screen is staying on</string>
