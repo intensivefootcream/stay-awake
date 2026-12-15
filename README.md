@@ -133,15 +133,6 @@ gradle :app:assembleRelease
 
 Every push to `main` is also built by GitHub Actions. The APK appears under **Actions → latest run → Artifacts**.
 
-**Signing:** release builds use your own key when these environment variables (or repository secrets) are set. Otherwise they use the standard debug key.
-
-| Variable | Meaning |
-|---|---|
-| `STAYAWAKE_KEYSTORE` | Path to the `.jks` file (default `app/keystore/stayawake.jks`) |
-| `STAYAWAKE_KEYSTORE_PASSWORD` | Keystore password |
-| `STAYAWAKE_KEY_ALIAS` / `STAYAWAKE_KEY_PASSWORD` | Optional; default `stayawake` / the keystore password |
-| `STAYAWAKE_KEYSTORE_BASE64` | *(GitHub secret)* the keystore file, base64-encoded |
-
 ### How the code is organised
 
 | File | What it does |
