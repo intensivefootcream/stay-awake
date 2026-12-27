@@ -13,6 +13,8 @@
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
 
+    <queries><package android:name="io.github.intensivefootcream.aster"/></queries>
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -35,6 +37,9 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".AsterControl" android:exported="true"
+            android:excludeFromRecents="true" android:theme="@style/Invisible" />
 
         <!-- Invisible helper used when Android won't let the tile start the service directly -->
         <activity

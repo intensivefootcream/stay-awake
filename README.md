@@ -96,6 +96,12 @@ The second method is the most reliable of the three, and the one that matters in
 - **Turn off** from the tile, the app or the notification.
 - When it turns off, your normal screen timeout comes back automatically.
 
+### Control from Aster
+
+With Stay Awake 1.3 and [Aster 1.3](https://github.com/intensivefootcream/aster) installed, type `awake on`, `awake 30`, `awake off`, `awake toggle` or `awake status` in Aster and press Enter. A temporary duration accepts 1–1,440 minutes and leaves your saved default intact. Set up Stay Awake's permissions in its own app first.
+
+The control activity verifies the calling package and Aster release certificate. Third-party apps and debug builds cannot use it. It adds no new permissions. To pair a self-built copy of Aster, change the public signing certificate fingerprint in `AsterControl.java` before building.
+
 ## Troubleshooting
 
 <details>
