@@ -47,8 +47,19 @@ final class UpdateManager {
         }
     }
 
-    /** Turn the daily check on or off to match the setting. Safe to call often. */
+    /**
+     * Turn the daily check on or off to match the setting. Safe to call often, and it
+     * never crashes the app: a problem here only means no automatic check.
+     */
     static void schedule(Context c) {
+        try {
+            scheduleOrThrow(c);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not schedule the update check", e);
+        }
+    }
+
+    private static void scheduleOrThrow(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
         if (js == null) return;
         if (!State.autoUpdate(c)) {
