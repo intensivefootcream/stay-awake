@@ -51,11 +51,34 @@ public class MainActivity extends Activity {
     private final List<Button> durationButtons = new ArrayList<>();
     private Row notifRow, overlayRow, writeRow, batteryRow, tileRow;
     private Switch timeoutSwitch;
+    private Switch updateSwitch;
+    private TextView updateStatus;
+    private Button updateButton;
+    private Updates.Release pendingRelease;
+    private boolean updateBusy;
+    private String updateMessage; // transient status, e.g. "Downloading 1.5…"
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(buildUi());
+        UpdateManager.schedule(this);
+        handleUpdateIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleUpdateIntent(intent);
+    }
+
+    private void handleUpdateIntent(Intent intent) {
+        if (intent != null && UpdateManager.ACTION_UPDATE.equals(intent.getAction())) {
+            intent.setAction(null); // don't repeat after rotation
+            UpdateManager.clearNotification(this);
+            startUpdate();
+        }
     }
 
     @Override
@@ -165,6 +188,36 @@ public class MainActivity extends Activity {
         tileRow = new Row(column, getString(R.string.add_tile), getString(R.string.add_tile_why),
                 this::addTile);
 
+        // Updates
+        column.addView(section(getString(R.string.updates_header)));
+        LinearLayout upd = new LinearLayout(this);
+        upd.setOrientation(LinearLayout.HORIZONTAL);
+        upd.setGravity(Gravity.CENTER_VERTICAL);
+        upd.setPadding(dp(14), dp(12), dp(10), dp(12));
+        upd.setBackground(rounded(0x14888888, dp(14)));
+        updateStatus = text("", 15, true);
+        upd.addView(updateStatus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        updateButton = new Button(this);
+        updateButton.setAllCaps(false);
+        updateButton.setMinWidth(dp(96));
+        updateButton.setTextColor(Color.WHITE);
+        updateButton.setOnClickListener(v -> {
+            if (isNewerAvailable()) startUpdate(); else checkNow();
+        });
+        upd.addView(updateButton);
+        column.addView(upd, lp(0, dp(8)));
+        updateSwitch = new Switch(this);
+        updateSwitch.setText(R.string.auto_update);
+        updateSwitch.setChecked(State.autoUpdate(this));
+        updateSwitch.setOnCheckedChangeListener((b, checked) -> {
+            State.setAutoUpdate(this, checked);
+            UpdateManager.schedule(this);
+        });
+        column.addView(updateSwitch, lp(dp(4), dp(8)));
+        TextView updWhy = text(getString(R.string.auto_update_why), 13, false);
+        updWhy.setAlpha(0.65f);
+        column.addView(updWhy, lp(dp(4), dp(2)));
+
         TextView foot = text(getString(R.string.footer), 13, false);
         foot.setAlpha(0.6f);
         column.addView(foot, lp(0, dp(24)));
@@ -195,6 +248,108 @@ public class MainActivity extends Activity {
         timeoutSwitch.setEnabled(Settings.System.canWrite(this));
         batteryRow.set(getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()));
         tileRow.setNeutral(getString(R.string.add));
+        refreshUpdates();
+    }
+
+    // ---------------- Updates ----------------
+
+    private boolean isNewerAvailable() {
+        String avail = State.availableVersion(this);
+        return avail != null && Updates.isNewer(avail, UpdateManager.currentVersion(this));
+    }
+
+    private void refreshUpdates() {
+        String current = UpdateManager.currentVersion(this);
+        boolean newer = isNewerAvailable();
+        String status;
+        if (updateMessage != null) {
+            status = updateMessage;
+        } else if (newer) {
+            status = getString(R.string.update_available, current, State.availableVersion(this));
+        } else if (State.lastUpdateCheck(this) > 0) {
+            status = getString(R.string.update_current_checked, current, android.text.format.DateUtils
+                    .getRelativeTimeSpanString(State.lastUpdateCheck(this), System.currentTimeMillis(),
+                            android.text.format.DateUtils.MINUTE_IN_MILLIS));
+        } else {
+            status = getString(R.string.update_current, current);
+        }
+        updateStatus.setText(status);
+        updateButton.setEnabled(!updateBusy);
+        updateButton.setAlpha(updateBusy ? 0.5f : 1f);
+        updateButton.setText(newer ? getString(R.string.update_to, State.availableVersion(this))
+                : getString(R.string.check_now));
+        updateButton.setBackgroundTintList(ColorStateList.valueOf(newer ? OK : ACCENT));
+    }
+
+    private void checkNow() {
+        if (updateBusy) return;
+        updateBusy = true;
+        updateMessage = getString(R.string.update_checking);
+        refresh();
+        android.content.Context app = getApplicationContext();
+        UpdateManager.EXECUTOR.execute(() -> {
+            Updates.Release r = null;
+            boolean failed = false;
+            try {
+                r = UpdateManager.check(app);
+            } catch (Exception e) {
+                failed = true;
+            }
+            Updates.Release found = r;
+            boolean err = failed;
+            runOnUiThread(() -> {
+                pendingRelease = found;
+                updateBusy = false;
+                updateMessage = err ? getString(R.string.update_check_failed) : null;
+                refresh();
+            });
+        });
+    }
+
+    /** Check (if needed), download, verify, then let Android ask the user to confirm. */
+    private void startUpdate() {
+        if (updateBusy) return;
+        if (!getPackageManager().canRequestPackageInstalls()) {
+            Toast.makeText(this, R.string.update_allow_install, Toast.LENGTH_LONG).show();
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        updateBusy = true;
+        updateMessage = getString(R.string.update_checking);
+        refresh();
+        android.content.Context app = getApplicationContext();
+        Updates.Release known = pendingRelease;
+        UpdateManager.EXECUTOR.execute(() -> {
+            Updates.Release r = known;
+            boolean failed = false;
+            if (r == null) {
+                try {
+                    r = UpdateManager.check(app);
+                } catch (Exception e) {
+                    failed = true;
+                }
+            }
+            Updates.Release found = r;
+            boolean err = failed;
+            runOnUiThread(() -> {
+                if (found == null) {
+                    updateBusy = false;
+                    updateMessage = err ? getString(R.string.update_check_failed) : null;
+                    refresh();
+                    return;
+                }
+                pendingRelease = found;
+                UpdateInstaller.downloadAndInstall(this, found, (text, finished) -> {
+                    updateMessage = text;
+                    if (finished) {
+                        updateBusy = false;
+                        pendingRelease = null;
+                    }
+                    refresh();
+                });
+            });
+        });
     }
 
     private void onToggle() {

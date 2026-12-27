@@ -38,5 +38,24 @@
     <string name="notif_forever">Until you turn it off</string>
     <string name="notif_timed">Turns off at %1$s</string>
 
+    <string name="updates_header">UPDATES</string>
+    <string name="auto_update">Check for updates automatically</string>
+    <string name="auto_update_why">Once a day, only contacts this app’s GitHub page. You always confirm before anything installs.</string>
+    <string name="check_now">Check now</string>
+    <string name="update_to">Update to %1$s</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_current">Version %1$s · up to date</string>
+    <string name="update_current_checked">Version %1$s · up to date (checked %2$s)</string>
+    <string name="update_available">Version %1$s installed · %2$s is available</string>
+    <string name="update_check_failed">Couldn’t reach GitHub. Try again later.</string>
+    <string name="update_downloading">Downloading %1$s…</string>
+    <string name="update_confirm">Checked. Confirm the update in the Android prompt.</string>
+    <string name="update_failed">Update failed. Nothing was changed.</string>
+    <string name="update_cancelled">Update cancelled. Nothing was changed.</string>
+    <string name="update_allow_install">Allow Stay Awake to install its updates, then tap Update again.</string>
+    <string name="update_channel">App updates</string>
+    <string name="update_notif_title">Stay Awake %1$s is available</string>
+    <string name="update_notif_text">Tap to update. You’ll confirm before it installs.</string>
+
     <string name="footer">Remember to turn it off when you’re done. The screen will stay on and use more battery.</string>
 </resources>

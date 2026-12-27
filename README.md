@@ -7,9 +7,9 @@
   &nbsp;
   <a href="#compatibility"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3B2418?style=for-the-badge"></a>
   &nbsp;
-  <a href="../../releases/latest"><img alt="Size under 50 KB" src="https://img.shields.io/badge/Size-under%2050%20KB-3B2418?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Size under 100 KB" src="https://img.shields.io/badge/Size-under%20100%20KB-3B2418?style=for-the-badge"></a>
   &nbsp;
-  <a href="#one-time-setup-what-each-permission-is-for"><img alt="No internet permission" src="https://img.shields.io/badge/Internet-none-2E9E5B?style=for-the-badge"></a>
+  <a href="#one-time-setup-what-each-permission-is-for"><img alt="Internet: update check only" src="https://img.shields.io/badge/Internet-update%20check%20only-2E9E5B?style=for-the-badge"></a>
 </p>
 
 <p align="center"><b>Keep your Android device awake, even a Galaxy tablet in Samsung DeX.</b><br>Tap one tile and the screen stays on until you tap it again. Phones and tablets, Android 10 and newer.</p>
@@ -53,8 +53,9 @@ The second method is the most reliable of the three, and the one that matters in
 | Your screen-timeout setting | Left alone, or changed and not restored after a crash | **Saved first, always restored, even after a reboot** |
 | Quick Settings tile | Sometimes | **Yes. Shows time left; long-press opens the app** |
 | Auto-off | Varies | **∞, 15 min, 30 min, 1 h or 2 h** |
-| Internet, ads, tracking | Varies | **None. The app has no internet permission** |
-| Size | Usually several MB | **Under 50 KB, no third-party libraries** |
+| Updates | Usually none for sideloaded apps | **Built in: a daily check, one tap to update, and it can be switched off** |
+| Internet, ads, tracking | Varies | **No ads, accounts or tracking. Internet is used only for the update check** |
+| Size | Usually several MB | **Under 100 KB, no third-party libraries** |
 
 ## Previews
 
@@ -84,10 +85,12 @@ The second method is the most reliable of the three, and the one that matters in
 | **Display over other apps** | Places the invisible 1-pixel keep-screen-on window: the most reliable method, and the one DeX respects. | **Strongly recommended** |
 | **Modify system settings** | Raises the screen timeout while on, then restores your value. | Recommended (backup method) |
 | **Notifications** | Shows the "Screen is staying on" notification with a Turn off button. | Recommended |
-| **Ignore battery optimisation** | Stops One UI from putting the app to sleep in the background. | Recommended |
+| **Ignore battery optimisation** | Stops your device from putting the app to sleep in the background. | Recommended |
+| **Install unknown apps** | Lets Stay Awake install its own updates. Android asks the first time you tap **Update**. | Only for updates |
+| **Internet** | Granted automatically. Used only to check this app's GitHub releases. | Only for updates |
 | **Quick Settings tile** | The app's **Add** button puts the tile in your panel for you. | Your choice |
 
-> 🔒 **Privacy:** Stay Awake has **no internet permission**, so it cannot send anything anywhere. No accounts, ads or analytics. The source code is all here.
+> 🔒 **Privacy:** the only network request Stay Awake makes is a once-a-day check of [its own releases page](../../releases) on GitHub, and you can switch it off in the app under **Updates**. It sends no data about you or your device; GitHub sees an ordinary request, like any visit to its site. No accounts, ads or analytics. The source code is all here.
 
 ## Using it
 
@@ -96,9 +99,21 @@ The second method is the most reliable of the three, and the one that matters in
 - **Turn off** from the tile, the app or the notification.
 - When it turns off, your normal screen timeout comes back automatically.
 
+### Updates
+
+From version 1.4, Stay Awake checks GitHub for a new version once a day when you're online, and shows a notification when one is out. Tap it, or **Update to …** in the app, and Stay Awake will:
+
+1. Download the new version from this repository's releases
+2. Check it: GitHub's SHA-256 checksum, the package name, a higher version, and **the same signing key as your installed app**
+3. Hand it to Android, which shows its usual **Update** prompt
+
+Nothing installs without your tap, and Android itself refuses any update that isn't signed with the same key. You can turn off the daily check or run **Check now** in the app's **Updates** section. Pre-releases are ignored.
+
+*Coming from 1.3 or earlier? Install 1.4 by hand once; after that, updates come to you.*
+
 ### Control from Aster
 
-With Stay Awake 1.3 and the latest [Aster](https://github.com/intensivefootcream/aster) installed, type a command in Aster and press Enter. Aster shows a short result and you're straight back to work; the Stay Awake screen never opens.
+With Stay Awake 1.3 or newer and the latest [Aster](https://github.com/intensivefootcream/aster) installed, type a command in Aster and press Enter. Aster shows a short result and you're straight back to work; the Stay Awake screen never opens.
 
 | Type in Aster | What happens | Aster shows |
 |---|---|---|
