@@ -3,13 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-C8813A?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="../../releases/latest"><img alt="Download APK" src="docs/images/badge-download.png" height="28"></a>
   &nbsp;
-  <a href="#compatibility"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3B2418?style=for-the-badge"></a>
+  <a href="#compatibility"><img alt="Android 10+" src="docs/images/badge-android.png" height="28"></a>
   &nbsp;
-  <a href="../../releases/latest"><img alt="Size under 100 KB" src="https://img.shields.io/badge/Size-under%20100%20KB-3B2418?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Size under 100 KB" src="docs/images/badge-size.png" height="28"></a>
   &nbsp;
-  <a href="#one-time-setup-what-each-permission-is-for"><img alt="Internet: update check only" src="https://img.shields.io/badge/Internet-update%20check%20only-2E9E5B?style=for-the-badge"></a>
+  <a href="#one-time-setup-what-each-permission-is-for"><img alt="Internet: update check only" src="docs/images/badge-internet.png" height="28"></a>
 </p>
 
 <p align="center"><b>Keep your Android device awake, even a Galaxy tablet in Samsung DeX.</b><br>Tap one tile and the screen stays on until you tap it again. Phones and tablets, Android 10 and newer.</p>
