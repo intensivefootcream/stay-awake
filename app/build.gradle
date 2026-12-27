@@ -50,4 +50,8 @@ android {
     }
 }
 
-// No external libraries: the app uses only the Android framework.
+// No external libraries in the app: it uses only the Android framework.
+// JUnit is used for JVM unit tests only and is not packaged into the APK.
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

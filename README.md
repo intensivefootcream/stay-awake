@@ -7,7 +7,7 @@
   &nbsp;
   <a href="#compatibility"><img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3B2418?style=for-the-badge"></a>
   &nbsp;
-  <a href="../../releases/latest"><img alt="Size 42 KB" src="https://img.shields.io/badge/Size-42%20KB-3B2418?style=for-the-badge"></a>
+  <a href="../../releases/latest"><img alt="Size under 50 KB" src="https://img.shields.io/badge/Size-under%2050%20KB-3B2418?style=for-the-badge"></a>
   &nbsp;
   <a href="#one-time-setup-what-each-permission-is-for"><img alt="No internet permission" src="https://img.shields.io/badge/Internet-none-2E9E5B?style=for-the-badge"></a>
 </p>
@@ -54,7 +54,7 @@ The second method is the most reliable of the three, and the one that matters in
 | Quick Settings tile | Sometimes | **Yes. Shows time left; long-press opens the app** |
 | Auto-off | Varies | **∞, 15 min, 30 min, 1 h or 2 h** |
 | Internet, ads, tracking | Varies | **None. The app has no internet permission** |
-| Size | Usually several MB | **About 42 KB, no third-party libraries** |
+| Size | Usually several MB | **Under 50 KB, no third-party libraries** |
 
 ## Previews
 
@@ -98,9 +98,20 @@ The second method is the most reliable of the three, and the one that matters in
 
 ### Control from Aster
 
-With Stay Awake 1.3 and [Aster 1.3](https://github.com/intensivefootcream/aster) installed, type `awake on`, `awake 30`, `awake off`, `awake toggle` or `awake status` in Aster and press Enter. A temporary duration accepts 1–1,440 minutes and leaves your saved default intact. Set up Stay Awake's permissions in its own app first.
+With Stay Awake 1.3 and the latest [Aster](https://github.com/intensivefootcream/aster) installed, type a command in Aster and press Enter. Aster shows a short result and you're straight back to work; the Stay Awake screen never opens.
 
-The control activity verifies the calling package and Aster release certificate. Third-party apps and debug builds cannot use it. It adds no new permissions. To pair a self-built copy of Aster, change the public signing certificate fingerprint in `AsterControl.java` before building.
+| Type in Aster | What happens | Aster shows |
+|---|---|---|
+| `awake on` | On, using your saved duration | *On for 1 h* / *On until turned off* |
+| `awake 30` | On for 30 minutes (re-times a running session) | *On for 30 min* |
+| `awake 2h` | On for 2 hours | *On for 2 h* |
+| `awake off` | Off, timer cleared | *Off* |
+| `awake toggle` | Switches, based on whether it's really running | *On …* / *Off* |
+| `awake status` | Nothing changes | *Off* / *On · 42 min left* |
+
+Durations from Aster can be 1 minute to 24 hours, and they never change your saved default. Set up Stay Awake's permissions in its own app first. Aster only reports success once Stay Awake has confirmed that the screen is being kept on.
+
+**Security:** the control point only accepts the official, signed Aster app. Stay Awake checks the calling package and Aster's release certificate, and ignores any identity claimed in the request. Other apps, scripts and `adb` commands are refused, and nothing changes. It adds no new permissions.
 
 ## Troubleshooting
 

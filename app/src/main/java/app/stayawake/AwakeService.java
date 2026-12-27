@@ -48,6 +48,15 @@ public class AwakeService extends Service {
     /** Lets the tile and the app reach the running service directly. */
     static volatile AwakeService instance;
 
+    /** True only while the screen is actually being kept on (set after startForeground succeeded). */
+    private volatile boolean active;
+
+    /** The real service state, as opposed to the saved preference. */
+    static boolean isActive() {
+        AwakeService s = instance;
+        return s != null && s.active;
+    }
+
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable autoOff = this::stopAwake;
     private final List<WindowManager> overlayWms = new ArrayList<>();
@@ -96,7 +105,7 @@ public class AwakeService extends Service {
 
         if (ACTION_STOP.equals(action)) {
             // Must still call startForeground if we were started with startForegroundService.
-            startInForeground(0);
+            tryStartInForeground(0);
             stopAwake();
             return START_NOT_STICKY;
         }
@@ -105,7 +114,7 @@ public class AwakeService extends Service {
         if (intent == null) {
             // Restarted by Android after being killed: resume where we were, if still wanted.
             if (!State.isOn(this)) {
-                startInForeground(0);
+                tryStartInForeground(0);
                 stopAwake();
                 return START_NOT_STICKY;
             }
@@ -115,9 +124,19 @@ public class AwakeService extends Service {
             endAt = minutes > 0 ? System.currentTimeMillis() + minutes * 60_000L : 0;
         }
 
-        startInForeground(endAt);
+        if (!tryStartInForeground(endAt)) {
+            // Android refused the foreground service: never pretend we are on.
+            if (!active) {
+                State.setOn(this, false, 0);
+                State.refreshTile(this);
+                stopSelf();
+                return START_NOT_STICKY;
+            }
+            return START_STICKY; // keep the session that was already running unchanged
+        }
         State.setOn(this, true, endAt);
         keepAwake();
+        active = true;
 
         handler.removeCallbacks(autoOff);
         if (endAt > 0) handler.postDelayed(autoOff, Math.max(0, endAt - System.currentTimeMillis()));
@@ -128,6 +147,7 @@ public class AwakeService extends Service {
 
     @Override
     public void onDestroy() {
+        active = false;
         handler.removeCallbacks(autoOff);
         releaseAll();
         if (instance == this) instance = null;
@@ -215,6 +235,7 @@ public class AwakeService extends Service {
     }
 
     void stopAwake() {
+        active = false;
         handler.removeCallbacks(autoOff);
         releaseAll();
         State.setOn(this, false, 0);
@@ -230,6 +251,16 @@ public class AwakeService extends Service {
                 NotificationManager.IMPORTANCE_LOW);
         ch.setShowBadge(false);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);
+    }
+
+    private boolean tryStartInForeground(long endAt) {
+        try {
+            startInForeground(endAt);
+            return true;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Could not start in the foreground", e);
+            return false;
+        }
     }
 
     private void startInForeground(long endAt) {

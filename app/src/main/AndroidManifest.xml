@@ -38,8 +38,14 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".AsterControl" android:exported="true"
-            android:excludeFromRecents="true" android:theme="@style/Invisible" />
+        <!-- Control point for the Aster command palette. Exported, but AsterControl only
+             accepts the signed Aster release (package + certificate check in code). -->
+        <activity
+            android:name=".AsterControl"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|colorMode"
+            android:theme="@style/Invisible" />
 
         <!-- Invisible helper used when Android won't let the tile start the service directly -->
         <activity
